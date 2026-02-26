@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: onboarding-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:-jdbc:postgresql://host.docker.internal:5432/onboarding?currentSchema=onboarding}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-root}
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-bXktc3VwZXItc2VjcmV0LWp3dC1rZXktZm9yLW9uYm9hcmRpbmctYXBpLXN0YXlzLXNhZmUtYW5kLXNlY3VyZS10d2VudHktY2hhcnM=}
+      APP_JWT_EXPIRATION_MS: ${APP_JWT_EXPIRATION_MS:-86400000}

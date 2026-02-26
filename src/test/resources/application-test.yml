@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: ONBOARDING
+        hbm2ddl:
+          create_namespaces: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  jwt:
+    secret: bXktc3VwZXItc2VjcmV0LWp3dC1rZXktZm9yLW9uYm9hcmRpbmctYXBpLXN0YXlzLXNhZmUtYW5kLXNlY3VyZS10d2VudHktY2hhcnM=
+    expiration-ms: 86400000
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
